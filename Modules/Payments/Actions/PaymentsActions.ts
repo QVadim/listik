@@ -2,6 +2,10 @@ import { Dispatch } from 'redux';
 import { ActionTypes } from './ActionTypes';
 import { IPayment } from '../Models';
 
+// action — это заявка клиента. 
+// В ней написано что хочет клиент (type) и данные (payload).
+// dispatch — клиент подаёт заявку на стойку.
+
 export class PaymentsActions {
     private dispatch: Dispatch;
 
