@@ -23,7 +23,13 @@ export const PaymentsList = () => {
 
     // если ошибка — показываем ошибку и выходим
     if (status === EProcessStatus.FAIL) {
-        return <div>Ошибка</div>;
+
+        const errorsA = ['Сервер недоступен', 'Попробуйте позже']
+        return (
+            <div>
+                {errors ? :}
+            </div>
+        );
     }
 
     // если успех — показываем таблицу
