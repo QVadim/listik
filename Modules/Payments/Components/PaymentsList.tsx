@@ -25,16 +25,26 @@ export const PaymentsList = () => {
     if (status === EProcessStatus.FAIL) {
 
         const errorsA = ['Сервер недоступен', 'Попробуйте позже']
-        return (
-            <div>
-                {errors ? :}
-            </div>
-        );
+        return <div>ошибка</div>;
     }
 
     // если успех — показываем таблицу
     if (status === EProcessStatus.SUCCESS) {
-        return <div>Список платежей</div>;
+        return (
+            <div>
+                {data ? (
+                    data.map((payment, index) => {
+                        return <ul key={index}>
+                            <li>{payment.date}</li>
+                            <li>{payment.payeeName}</li>
+                            <li>{payment.amount}</li>
+                            <li>{payment.status}</li>
+                        </ul>
+                    })) : (
+                    <h2>Платеж не найден!</h2>
+                )}
+            </div>
+        )
     }
 
     // по умолчанию — ничего
