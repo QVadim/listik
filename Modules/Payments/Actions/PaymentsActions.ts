@@ -1,6 +1,6 @@
 import { Dispatch } from 'redux';
 import { ActionTypes } from './ActionTypes';
-import { IPayment } from '../Models';
+import { EPaymentStatus, IPayment } from '../Models';
 
 // action — это заявка клиента. 
 // В ней написано что хочет клиент (type) и данные (payload).
@@ -19,13 +19,53 @@ export class PaymentsActions {
 
         try {
             // 2. Заглушка вместо реального запроса
-            const data: IPayment[] = [] // заглушка, позже заменим на fetch/http-client
+            const data: IPayment[] = [
+                {
+                    id: '1',
+                    date: '2026-07-01',
+                    amount: '15000',
+                    currency: 'RUB',
+                    payeeName: 'ООО Ромашка',
+                    status: EPaymentStatus.EXECUTED,
+                }, {
+                    id: '2',
+                    date: '2026-07-01',
+                    amount: '15000',
+                    currency: 'RUB',
+                    payeeName: 'ООО Ромашка',
+                    status: EPaymentStatus.EXECUTED,
+                }
+                , {
+                    id: '3',
+                    date: '2026-07-01',
+                    amount: '15000',
+                    currency: 'RUB',
+                    payeeName: 'ООО Ромашка',
+                    status: EPaymentStatus.EXECUTED,
+                }
+                , {
+                    id: '4',
+                    date: '2026-07-01',
+                    amount: '15000',
+                    currency: 'RUB',
+                    payeeName: 'ООО Ромашка',
+                    status: EPaymentStatus.EXECUTED,
+                }
+                , {
+                    id: '5',
+                    date: '2026-07-01',
+                    amount: '15000',
+                    currency: 'RUB',
+                    payeeName: 'ООО Ромашка',
+                    status: EPaymentStatus.EXECUTED,
+                }
+            ]
 
             // 3. SUCCESS — данные пришли
             this.dispatch({ type: ActionTypes.FETCH_PAYMENTS_SUCCESS, payload: { payments: data } });
         } catch (error) {
             // 4. FAIL — ошибка
-            this.dispatch({type: ActionTypes.FETCH_PAYMENTS_FAIL, payload: {errors: [(error as Error).message]}});
+            this.dispatch({ type: ActionTypes.FETCH_PAYMENTS_FAIL, payload: { errors: [(error as Error).message] } });
         }
     }
 }

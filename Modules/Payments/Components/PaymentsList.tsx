@@ -1,3 +1,14 @@
+/*
+
+[]        → запустить один раз при монтировании
+[value]   → запускать каждый раз когда value меняется
+без []    → запускать при каждом рендере
+
+*/
+
+
+
+
 import React, { useEffect } from 'react';
 import { useShallowEqualSelector } from '../../../Common/Hooks/useShallowEqualSelector';
 import { useActions } from '../../../Common/Hooks/useActions';
