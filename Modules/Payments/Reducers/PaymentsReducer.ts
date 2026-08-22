@@ -42,6 +42,16 @@ export const paymentsReducer = (state = initialState, action: IAction): IPayment
                 }
             }
         }
+        case ActionTypes.ADD_PAYMENT: {
+            const { payment } = action.payload || {};
+            return {
+                ...state,
+                payments: {
+                    ...state.payments,
+                    data: [payment, ...(state.payments.data || [])],
+                }
+            };
+        }
         default:
             return state;
     }

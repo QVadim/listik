@@ -13,6 +13,7 @@ export class PaymentsActions {
         this.dispatch = dispatch;
     }
 
+
     fetchPayments = async (): Promise<void> => {
         // 1. REQUEST — запрос улетел
         this.dispatch({ type: ActionTypes.FETCH_PAYMENTS_REQUEST });
@@ -68,4 +69,15 @@ export class PaymentsActions {
             this.dispatch({ type: ActionTypes.FETCH_PAYMENTS_FAIL, payload: { errors: [(error as Error).message] } });
         }
     }
+
+    addPayment = (payment: IPayment): void => {
+        this.dispatch({ type: ActionTypes.ADD_PAYMENT, payload: { payment } });
+    }
 }
+
+
+
+
+
+
+

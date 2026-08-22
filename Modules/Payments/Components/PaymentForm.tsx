@@ -1,9 +1,14 @@
 import React, { useState } from 'react'
+import { useActions } from '../../../Common/Hooks';
+import { useSelector } from 'react-redux';
+import { PaymentsActions } from '../Actions/PaymentsActions';
+import { EPaymentStatus } from '../Models';
 
 export default function PaymentForm() {
     const [payeeName, setPayeeName] = useState<string>('');
     const [date, setDate] = useState<string>('');
     const [amount, setAmount] = useState<string>('');
+    const addPayments = useActions(PaymentsActions);
 
     const handleClick = () => {
         if (payeeName === '' || date === '' || amount === '') {
@@ -14,6 +19,17 @@ export default function PaymentForm() {
         setPayeeName('');
         setDate('');
         setAmount('');
+
+        const formPayment = {
+            date,
+            payeeName,
+            amount,
+            id: Date.now().toString(),
+            currency: 'RUB',
+            status: EPaymentStatus.DRAFT,
+        }
+
+        addPayments.addPayment(formPayment);
     }
 
     return (
