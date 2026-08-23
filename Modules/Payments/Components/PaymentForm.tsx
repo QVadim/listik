@@ -3,7 +3,7 @@ import { useActions } from '../../../Common/Hooks';
 import { PaymentsActions } from '../Actions/PaymentsActions';
 import { EPaymentStatus } from '../Models';
 
-export default function PaymentForm() {
+function PaymentForm() {
     const [payeeName, setPayeeName] = useState<string>('');
     const [date, setDate] = useState<string>('');
     const [amount, setAmount] = useState<string>('');
@@ -33,17 +33,20 @@ export default function PaymentForm() {
 
     return (
         <div>
-            <input type="date"
+            <input style={{ margin: '5px', border: '3px solid violet', padding: '3px', borderBottomLeftRadius: '5%' }}
+                type="date"
                 value={date}
                 placeholder={'Введите дату'}
                 onChange={(e) => setDate(e.target.value)}
             />
-            <input type="text"
+            <input style={{ margin: '5px', border: '3px solid violet', padding: '3px', borderBottomLeftRadius: '5%' }}
+                type="text"
                 value={amount}
                 placeholder={'Введите сумму'}
                 onChange={(e) => setAmount(e.target.value)}
             />
-            <input type="text"
+            <input style={{ margin: '5px', border: '3px solid violet', padding: '3px', borderBottomLeftRadius: '5%' }}
+                type="text"
                 value={payeeName}
                 placeholder={'Введите имя'}
                 onChange={(e) => setPayeeName(e.target.value)}
@@ -52,3 +55,5 @@ export default function PaymentForm() {
         </div>
     )
 }
+
+export default PaymentForm;

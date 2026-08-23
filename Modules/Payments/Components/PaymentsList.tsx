@@ -24,7 +24,7 @@ export const PaymentsList = () => {
         actions.fetchPayments();
     }, []);
 
-    const deletePayments = (id: string): void => {
+    const deletePayments = (id: string): any => {
         actions.deletePayment(id);
     };
 
@@ -52,7 +52,11 @@ export const PaymentsList = () => {
                                     <li>{payment.amount}</li>
                                     <li>{payment.status}</li>
                                 </ul>
-                                <button onClick={() => deletePayments(payment.id)} style={{ border: '2px solid green', backgroundColor: '#d8b4fe', width: '30px', height: '30px', margin: '10px', textAlign: 'center', lineHeight: '30px', cursor: 'pointer' }}>&#x2717;</button>
+                                <button
+                                    onClick={() => confirm('Вы уверены что хотите удалить платеж?') === true && deletePayments(payment.id)}
+                                    style={{ border: '2px solid green', backgroundColor: '#d8b4fe', width: '30px', height: '30px', margin: '10px', textAlign: 'center', lineHeight: '30px', cursor: 'pointer' }}>
+                                    &#x2717;
+                                </button>
                             </div>
                         )
                     })) : (
