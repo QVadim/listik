@@ -73,11 +73,8 @@ export class PaymentsActions {
     addPayment = (payment: IPayment): void => {
         this.dispatch({ type: ActionTypes.ADD_PAYMENT, payload: { payment } });
     }
+
+    deletePayment = (id: string): void => {
+        this.dispatch({ type: ActionTypes.DELETE_PAYMENT, payload: { id } })
+    }
 }
-
-
-
-
-
-
-

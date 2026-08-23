@@ -52,6 +52,17 @@ export const paymentsReducer = (state = initialState, action: IAction): IPayment
                 }
             };
         }
+        case ActionTypes.DELETE_PAYMENT: {
+            const { id } = action.payload || {};
+            console.log(state);
+            return {
+                ...state,
+                payments: {
+                    ...state.payments,
+                    data: state.payments.data?.filter((e) => e.id !== id) ?? null,
+                }
+            };
+        }
         default:
             return state;
     }

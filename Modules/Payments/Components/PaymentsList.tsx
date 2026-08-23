@@ -6,9 +6,6 @@
 
 */
 
-
-
-
 import React, { useEffect } from 'react';
 import { useShallowEqualSelector } from '../../../Common/Hooks/useShallowEqualSelector';
 import { useActions } from '../../../Common/Hooks/useActions';
@@ -27,6 +24,10 @@ export const PaymentsList = () => {
         actions.fetchPayments();
     }, []);
 
+    const deletePayments = (id: string): void => {
+        actions.deletePayment(id);
+    };
+
     // если грузится — показываем лоадер и выходим
     if (status === EProcessStatus.RUNNING) {
         return <div>Загрузка...</div>;
@@ -43,12 +44,17 @@ export const PaymentsList = () => {
             <div>
                 {data ? (
                     data.map((payment, index) => {
-                        return <ul key={index}>
-                            <li>{payment.date}</li>
-                            <li>{payment.payeeName}</li>
-                            <li>{payment.amount}</li>
-                            <li>{payment.status}</li>
-                        </ul>
+                        return (
+                            <div style={{ border: '5px solid orange', display: 'flex', margin: '5px', width: '200px' }}>
+                                <ul key={index}>
+                                    <li>{payment.date}</li>
+                                    <li>{payment.payeeName}</li>
+                                    <li>{payment.amount}</li>
+                                    <li>{payment.status}</li>
+                                </ul>
+                                <button onClick={() => deletePayments(payment.id)} style={{ border: '2px solid green', backgroundColor: '#d8b4fe', width: '30px', height: '30px', margin: '10px', textAlign: 'center', lineHeight: '30px', cursor: 'pointer' }}>&#x2717;</button>
+                            </div>
+                        )
                     })) : (
                     <h2>Платеж не найден!</h2>
                 )}
