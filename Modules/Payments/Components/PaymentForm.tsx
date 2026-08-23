@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { useActions } from '../../../Common/Hooks';
-import { useSelector } from 'react-redux';
 import { PaymentsActions } from '../Actions/PaymentsActions';
 import { EPaymentStatus } from '../Models';
 
